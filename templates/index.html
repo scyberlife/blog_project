@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlogPlatform</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#/" class="logo">
+        <span class="logo-icon">✦</span> BlogPlatform
+      </a>
+      <nav class="nav">
+        <a href="#/" class="nav-link" data-route="home">Главная</a>
+        <a href="#/categories" class="nav-link" data-route="categories">Категории</a>
+      </nav>
+      <div class="header-actions">
+        <!-- Гость -->
+        <div id="guest-actions">
+          <button class="btn btn-outline" onclick="router.navigate('login')">Войти</button>
+          <button class="btn btn-primary" onclick="router.navigate('register')">Регистрация</button>
+        </div>
+        <!-- Авторизован -->
+        <div id="user-actions" style="display:none;">
+          <button class="btn btn-primary" onclick="router.navigate('editor')">
+            ✚ Написать
+          </button>
+          <div class="user-menu">
+            <button class="btn btn-ghost user-menu-trigger" id="user-menu-btn">
+              <span class="avatar" id="user-avatar">U</span>
+              <span id="user-display-name">User</span>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="#/my-articles" class="dropdown-item">Мои статьи</a>
+              <a href="#/profile" class="dropdown-item">Профиль</a>
+              <hr>
+              <button class="dropdown-item text-danger" onclick="auth.logout()">Выйти</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <div class="container">
+      <div id="app"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 BlogPlatform. Создано на Django + Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container"></div>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}"></script>
+  <script src="{% static 'js/router.js' %}"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+
+</body>
+
+</html>
